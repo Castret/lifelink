@@ -1,0 +1,26 @@
+{
+  "name": "lifelink",
+  "version": "1.0.0",
+  "description": "Blood Bank Management System - Help hospitals register blood inventory and patients find blood types",
+  "main": "lifelink.html",
+  "scripts": {
+    "serve": "npx http-server -p 8000",
+    "deploy": "firebase deploy"
+  },
+  "keywords": [
+    "blood-bank",
+    "healthcare",
+    "hospital",
+    "firebase",
+    "lifelink"
+  ],
+  "author": "LifeLink Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/lifelink.git"
+  },
+  "devDependencies": {
+    "firebase-tools": "^12.0.0"
+  }
+}

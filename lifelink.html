@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLink - Find Blood, Right Now</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #FAFAF8;
+            --text-dark: #2C2C2C;
+            --text-muted: #737373;
+            --accent: #C0392B;
+            --accent-light: #E8D5D0;
+            --border: #E5E5E5;
+            --success: #27AE60;
+            --warning: #F39C12;
+            --critical: #E74C3C;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.92);
+            animation: slideDownNav 0.5s ease-out;
+        }
+
+        @keyframes slideDownNav {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .navbar-buttons {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            animation: fadeInSlideUp 0.6s ease-out 0.1s both;
+        }
+
+        .register-button {
+            background-color: var(--white);
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInSlideUp 0.6s ease-out 0.2s both;
+        }
+
+        .register-button:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cta-button:hover {
+            background-color: #A93225;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background-color: var(--white);
+            padding: 4rem 2rem 3rem;
+            border-bottom: 1px solid var(--border);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero-tagline {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-container {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+        }
+
+        .search-button {
+            padding: 1rem 2rem;
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-button:hover {
+            background-color: #A93225;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filters-section {
+            background-color: var(--white);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            animation: slideDown 0.6s ease-out 0.05s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .filters-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filters-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .btn-filter {
+            padding: 0.6rem 1.2rem;
+            border: 1.5px solid var(--border);
+            background-color: var(--white);
+            color: var(--text-dark);
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            animation: scaleIn 0.3s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .btn-filter:nth-child(1) { animation-delay: 0.05s; }
+        .btn-filter:nth-child(2) { animation-delay: 0.1s; }
+        .btn-filter:nth-child(3) { animation-delay: 0.15s; }
+        .btn-filter:nth-child(4) { animation-delay: 0.2s; }
+        .btn-filter:nth-child(5) { animation-delay: 0.25s; }
+        .btn-filter:nth-child(6) { animation-delay: 0.3s; }
+        .btn-filter:nth-child(7) { animation-delay: 0.35s; }
+        .btn-filter:nth-child(8) { animation-delay: 0.4s; }
+
+        .btn-filter:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-filter.active {
+            background-color: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .results-header {
+            margin-bottom: 2rem;
+        }
+
+        .results-count {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== HOSPITAL GRID ===== */
+        .hospitals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hospital-card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            animation: fadeInCardSlide 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInCardSlide {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hospital-card:nth-child(1) { animation-delay: 0.1s; }
+        .hospital-card:nth-child(2) { animation-delay: 0.15s; }
+        .hospital-card:nth-child(3) { animation-delay: 0.2s; }
+        .hospital-card:nth-child(4) { animation-delay: 0.25s; }
+        .hospital-card:nth-child(5) { animation-delay: 0.3s; }
+        .hospital-card:nth-child(6) { animation-delay: 0.35s; }
+        .hospital-card:nth-child(7) { animation-delay: 0.4s; }
+        .hospital-card:nth-child(8) { animation-delay: 0.45s; }
+
+        .hospital-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-8px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .hospital-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            flex: 1;
+        }
+
+        .availability-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-left: 0.75rem;
+        }
+
+        .availability-dot.available {
+            background-color: var(--success);
+        }
+
+        .availability-dot.low-stock {
+            background-color: var(--warning);
+        }
+
+        .availability-dot.unavailable {
+            background-color: var(--critical);
+        }
+
+        .hospital-distance {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .blood-groups {
+            margin-bottom: 1.25rem;
+        }
+
+        .blood-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .blood-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding: 0.4rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .badge:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        .units-available {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .units-amount {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .phone-number {
+            flex: 1;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .call-button {
+            background-color: var(--bg-primary);
+            border: 1.5px solid var(--border);
+            color: var(--text-dark);
+            padding: 0.6rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+        }
+
+        .call-button:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.4;
+        }
+
+        .empty-state-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* ===== REGISTERED HOSPITALS SECTION ===== */
+        .registered-section {
+            background-color: var(--bg-primary);
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .registered-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .registered-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .registered-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .registered-card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            animation: fadeInCardSlide 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .registered-card:nth-child(1) { animation-delay: 0.1s; }
+        .registered-card:nth-child(2) { animation-delay: 0.15s; }
+        .registered-card:nth-child(3) { animation-delay: 0.2s; }
+        .registered-card:nth-child(4) { animation-delay: 0.25s; }
+        .registered-card:nth-child(5) { animation-delay: 0.3s; }
+        .registered-card:nth-child(6) { animation-delay: 0.35s; }
+
+        .registered-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-8px);
+        }
+
+        .registered-card-header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .registered-card-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .registered-card-city {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .registered-card-info {
+            margin-bottom: 1rem;
+        }
+
+        .registered-card-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .registered-card-value {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            word-break: break-word;
+        }
+
+        .registered-card-phone {
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .registered-blood-groups {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .registered-blood-badge {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding: 0.35rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .registered-blood-badge:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .registered-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+            gap: 1rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-container p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            color: var(--white);
+            font-weight: 500;
+            z-index: 3000;
+            animation: slideInToast 0.3s ease-out, slideOutToast 0.3s ease-out 2.7s forwards;
+            max-width: 400px;
+        }
+
+        @keyframes slideInToast {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutToast {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .toast.success {
+            background-color: var(--success);
+        }
+
+        .toast.error {
+            background-color: var(--critical);
+        }
+
+        .form-error {
+            color: var(--critical);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+        }
+
+        .modal-content {
+            padding: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .modal-availability {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background-color: var(--bg-primary);
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-availability-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .modal-availability-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-availability-text strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .modal-availability-text small {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .modal-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .modal-info-label {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .modal-info-value {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .modal-blood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .modal-blood-item {
+            text-align: center;
+            padding: 1rem;
+            background-color: var(--bg-primary);
+            border-radius: 6px;
+            border: 1px dashed var(--border);
+        }
+
+        .modal-blood-type {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .modal-blood-units {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .modal-call-btn {
+            flex: 1;
+            padding: 1rem;
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .modal-call-btn:hover {
+            background-color: #A93225;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-directions-btn {
+            flex: 1;
+            padding: 1rem;
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .modal-directions-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== FORM STYLES ===== */
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-primary);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 0.8rem 1rem;
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+                order: -1;
+            }
+
+            .navbar-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .cta-button,
+            .register-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .hero {
+                padding: 2.5rem 1.5rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-tagline {
+                font-size: 1rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .search-button {
+                width: 100%;
+                padding: 0.85rem 1.5rem;
+            }
+
+            .filters-section {
+                padding: 1.5rem;
+            }
+
+            .main-container {
+                padding: 1.5rem;
+            }
+
+            .hospitals-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .btn-filter {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .modal {
+                width: 95%;
+                max-height: 90vh;
+            }
+
+            .registered-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .registered-title {
+                font-size: 1.75rem;
+            }
+
+            .registered-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toast {
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-container {
+                padding: 0.6rem 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .navbar-buttons {
+                width: 100%;
+            }
+
+            .cta-button,
+            .register-button {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 2rem 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .hero-tagline {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .search-input {
+                padding: 0.75rem;
+                font-size: 1rem;
+            }
+
+            .search-button {
+                padding: 0.75rem 1.2rem;
+            }
+
+            .hospital-name {
+                font-size: 1rem;
+            }
+
+            .filters-label {
+                font-size: 0.7rem;
+            }
+
+            .filters-section {
+                padding: 1.2rem 1rem;
+            }
+
+            .btn-filter {
+                padding: 0.45rem 0.9rem;
+                font-size: 0.8rem;
+            }
+
+            .main-container {
+                padding: 1.2rem 1rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .availability-dot {
+                margin-left: 0;
+                align-self: flex-start;
+            }
+
+            .card-footer {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .call-button {
+                width: 100%;
+                height: auto;
+                padding: 0.7rem;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.25rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal-actions {
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .modal-call-btn,
+            .modal-directions-btn {
+                padding: 0.85rem;
+                font-size: 0.95rem;
+            }
+
+            .modal-blood-grid {
+                grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+            }
+
+            footer {
+                padding: 1.2rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    <!-- Firebase JS SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <navbar>
+        <div class="navbar-container">
+            <div class="logo">LifeLink</div>
+            <div class="navbar-buttons">
+                <button class="register-button" onclick="openRegisterModal()">Register Hospital</button>
+                <button class="cta-button" onclick="scrollToHospitals()">Find Blood</button>
+            </div>
+        </div>
+    </navbar>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Find the right blood, right now.</h1>
+            <p class="hero-tagline">Locate available blood types in hospitals near you. Search by city or location.</p>
+            <div class="search-container">
+                <input type="text" id="locationInput" class="search-input" placeholder="Enter city or location...">
+                <button class="search-button" onclick="handleSearch()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <label class="filters-label">Filter by blood group</label>
+            <div class="filter-buttons">
+                <button class="btn-filter" onclick="toggleFilter('O+')">O+</button>
+                <button class="btn-filter" onclick="toggleFilter('O−')">O−</button>
+                <button class="btn-filter" onclick="toggleFilter('A+')">A+</button>
+                <button class="btn-filter" onclick="toggleFilter('A−')">A−</button>
+                <button class="btn-filter" onclick="toggleFilter('B+')">B+</button>
+                <button class="btn-filter" onclick="toggleFilter('B−')">B−</button>
+                <button class="btn-filter" onclick="toggleFilter('AB+')">AB+</button>
+                <button class="btn-filter" onclick="toggleFilter('AB−')">AB−</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-container">
+        <div class="results-header">
+            <p class="results-count">Showing <span id="resultCount">0</span> hospitals</p>
+        </div>
+        <div class="hospitals-grid" id="hospitalsGrid">
+            <!-- Populated by JavaScript -->
+        </div>
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon">🩹</div>
+            <h2 class="empty-state-title">No hospitals found</h2>
+            <p>Try adjusting your search or filter criteria.</p>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlayClick(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalHospitalName">Hospital Name</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-availability" id="modalAvailability">
+                    <div class="modal-availability-dot"></div>
+                    <div class="modal-availability-text">
+                        <strong id="modalAvailabilityStatus">Available</strong>
+                        <small id="modalAvailabilityDesc">Adequate supply in stock</small>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <span class="modal-section-title">Location & Distance</span>
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Distance</span>
+                        <span class="modal-info-value" id="modalDistance">2.3 km</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <span class="modal-section-title">Contact Information</span>
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Phone</span>
+                        <span class="modal-info-value" id="modalPhone">(555) 0101</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <span class="modal-section-title">Blood Inventory</span>
+                    <div class="modal-blood-grid" id="modalBloodInventory">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <span class="modal-section-title">Quick Stats</span>
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Total Units Available</span>
+                        <span class="modal-info-value" id="modalTotalUnits">24</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-call-btn" onclick="handleModalCall()">📞 Call Hospital</button>
+                <button class="modal-directions-btn" onclick="handleDirections()">🗺️ Directions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER HOSPITAL MODAL -->
+    <div class="modal-overlay" id="registerModalOverlay" onclick="closeRegisterModalOnOverlayClick(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Register Your Hospital</h2>
+                <button class="modal-close" onclick="closeRegisterModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Join LifeLink and help patients find life-saving blood in emergencies.</p>
+                
+                <div class="modal-section">
+                    <label class="modal-section-title">Hospital Name *</label>
+                    <input type="text" id="hospitalName" class="form-input" placeholder="Enter your hospital name" required>
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="modal-section">
+                    <label class="modal-section-title">Email Address *</label>
+                    <input type="email" id="hospitalEmail" class="form-input" placeholder="admin@hospital.com" required>
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="modal-section">
+                    <label class="modal-section-title">Phone Number *</label>
+                    <input type="tel" id="hospitalPhone" class="form-input" placeholder="(555) 0000" required>
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="modal-section">
+                    <label class="modal-section-title">City/Location *</label>
+                    <input type="text" id="hospitalCity" class="form-input" placeholder="Enter city" required>
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="modal-section">
+                    <label class="modal-section-title">Available Blood Groups</label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="O+"> O+
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="O−"> O−
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="A+"> A+
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="A−"> A−
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="B+"> B+
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="B−"> B−
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="AB+"> AB+
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" name="bloodGroup" value="AB−"> AB−
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-call-btn" onclick="handleRegisterSubmit()" style="background-color: var(--success);">✓ Register Hospital</button>
+                <button class="modal-directions-btn" onclick="closeRegisterModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 LifeLink. Dedicated to saving lives through blood donation. | In case of emergency, dial 911.</p>
+    </footer>
+
+    <!-- REGISTERED HOSPITALS SECTION -->
+    <section class="registered-section" id="registeredSection" style="display: none;">
+        <div class="main-container">
+            <h2 class="registered-title">Registered Hospitals Network</h2>
+            <p class="registered-subtitle">Browse hospitals that have joined LifeLink to help save lives</p>
+            
+            <!-- Loading Spinner -->
+            <div class="loading-container" id="loadingContainer" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading hospital network...</p>
+            </div>
+
+            <!-- Registered Hospitals Grid -->
+            <div class="registered-grid" id="registeredHospitalsGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="registeredEmptyState" style="display: none;">
+                <div class="empty-state-icon">🏥</div>
+                <h2 class="empty-state-title">No hospitals registered yet</h2>
+                <p>Be the first to register your hospital on LifeLink!</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== FIREBASE CONFIGURATION =====
+        // Get Firebase config from localStorage (for frontend-only setup)
+        // In production, use environment files or backend
+        const FIREBASE_CONFIG = {
+            apiKey: localStorage.getItem('FIREBASE_API_KEY') || '',
+            authDomain: localStorage.getItem('FIREBASE_AUTH_DOMAIN') || '',
+            projectId: localStorage.getItem('FIREBASE_PROJECT_ID') || '',
+            storageBucket: localStorage.getItem('FIREBASE_STORAGE_BUCKET') || '',
+            messagingSenderId: localStorage.getItem('FIREBASE_MESSAGING_SENDER_ID') || '',
+            appId: localStorage.getItem('FIREBASE_APP_ID') || ''
+        };
+        
+        let db = null;
+
+        // Initialize Firebase if credentials are provided
+        if (FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.apiKey) {
+            try {
+                const app = firebase.initializeApp(FIREBASE_CONFIG);
+                db = firebase.firestore(app);
+                
+                // Set Firestore settings for better performance
+                db.settings = {
+                    cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED
+                };
+                
+                console.log('✓ Firebase initialized successfully');
+                // Show registered section once Firebase is initialized
+                document.getElementById('registeredSection').style.display = 'block';
+                loadRegisteredHospitals();
+            } catch (error) {
+                console.error('❌ Firebase initialization error:', error);
+                showToast('Database connection unavailable. Registration feature disabled.', 'error');
+            }
+        } else {
+            console.warn('⚠️ Firebase credentials not found in localStorage');
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            const phoneRegex = /^[\d\s\-\+\(\)]{7,}$/;
+            return phoneRegex.test(phone);
+        }
+
+        function showFormError(fieldId, message) {
+            const input = document.getElementById(fieldId);
+            const errorContainer = input.parentElement.querySelector('.form-error') || 
+                                  document.createElement('div');
+            
+            if (!errorContainer.className) {
+                errorContainer.className = 'form-error show';
+                input.parentElement.appendChild(errorContainer);
+            }
+            
+            errorContainer.textContent = message;
+            errorContainer.classList.add('show');
+            input.style.borderColor = 'var(--critical)';
+        }
+
+        function clearFormError(fieldId) {
+            const input = document.getElementById(fieldId);
+            const errorContainer = input.parentElement.querySelector('.form-error');
+            
+            if (errorContainer) {
+                errorContainer.classList.remove('show');
+            }
+            input.style.borderColor = '';
+        }
+        // ===== MOCK DATA =====
+        const hospitals = [
+            {
+                id: 1,
+                name: "Central Medical Hospital",
+                distance: 2.3,
+                bloodGroups: ['O+', 'O−', 'A+', 'B+'],
+                units: 24,
+                phone: "(555) 0101",
+                availability: "available"
+            },
+            {
+                id: 2,
+                name: "St. Grace Health Center",
+                distance: 1.8,
+                bloodGroups: ['A+', 'AB+', 'AB−'],
+                units: 8,
+                phone: "(555) 0102",
+                availability: "low-stock"
+            },
+            {
+                id: 3,
+                name: "Metropolitan Blood Bank",
+                distance: 3.1,
+                bloodGroups: ['O+', 'A+', 'A−', 'B+', 'B−'],
+                units: 19,
+                phone: "(555) 0103",
+                availability: "available"
+            },
+            {
+                id: 4,
+                name: "River Valley Community Hospital",
+                distance: 4.6,
+                bloodGroups: ['O−', 'AB+'],
+                units: 2,
+                phone: "(555) 0104",
+                availability: "low-stock"
+            },
+            {
+                id: 5,
+                name: "Emergency Care Unit",
+                distance: 0.9,
+                bloodGroups: ['O+', 'A+', 'B+', 'AB+'],
+                units: 32,
+                phone: "(555) 0105",
+                availability: "available"
+            },
+            {
+                id: 6,
+                name: "Westside Medical Clinic",
+                distance: 2.1,
+                bloodGroups: ['A+', 'A−'],
+                units: 0,
+                phone: "(555) 0106",
+                availability: "unavailable"
+            },
+            {
+                id: 7,
+                name: "Heights Specialty Hospital",
+                distance: 5.2,
+                bloodGroups: ['O+', 'O−', 'A+', 'A−', 'B+', 'B−', 'AB+', 'AB−'],
+                units: 28,
+                phone: "(555) 0107",
+                availability: "available"
+            },
+            {
+                id: 8,
+                name: "Downtown Transfusion Center",
+                distance: 1.4,
+                bloodGroups: ['B+', 'B−', 'AB−'],
+                units: 5,
+                phone: "(555) 0108",
+                availability: "low-stock"
+            }
+        ];
+
+        let activeFilters = [];
+        let searchLocation = '';
+        let selectedHospital = null;
+
+        // ===== RENDER HOSPITALS =====
+        function renderHospitals() {
+            const grid = document.getElementById('hospitalsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultCount = document.getElementById('resultCount');
+
+            let filtered = hospitals.filter(hospital => {
+                const matchesFilters = activeFilters.length === 0 || 
+                    activeFilters.some(filter => hospital.bloodGroups.includes(filter));
+                
+                const matchesLocation = searchLocation === '' || 
+                    hospital.name.toLowerCase().includes(searchLocation.toLowerCase());
+
+                return matchesFilters && matchesLocation;
+            });
+
+            resultCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            grid.innerHTML = filtered.map(hospital => `
+                <div class="hospital-card" onclick="openModal(${hospital.id})" style="cursor: pointer;">
+                    <div class="card-header">
+                        <h3 class="hospital-name">${hospital.name}</h3>
+                        <div class="availability-dot ${hospital.availability}"></div>
+                    </div>
+                    <p class="hospital-distance">${hospital.distance} km away</p>
+                    <div class="blood-groups">
+                        <span class="blood-label">Available blood types</span>
+                        <div class="blood-badges">
+                            ${hospital.bloodGroups.map(type => `<span class="badge">${type}</span>`).join('')}
+                        </div>
+                    </div>
+                    <p class="units-available">Units available: <span class="units-amount">${hospital.units}</span></p>
+                    <div class="card-footer">
+                        <span class="phone-number">${hospital.phone}</span>
+                        <button class="call-button" onclick="handleCall('${hospital.phone}'); event.stopPropagation();" title="Call">📞</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== FILTER LOGIC =====
+        function toggleFilter(bloodGroup) {
+            const index = activeFilters.indexOf(bloodGroup);
+            if (index > -1) {
+                activeFilters.splice(index, 1);
+            } else {
+                activeFilters.push(bloodGroup);
+            }
+
+            // Update button states
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                const isActive = activeFilters.includes(btn.textContent.trim());
+                btn.classList.toggle('active', isActive);
+            });
+
+            renderHospitals();
+        }
+
+        // ===== SEARCH LOGIC =====
+        function handleSearch() {
+            searchLocation = document.getElementById('locationInput').value.trim();
+            renderHospitals();
+        }
+
+        // Allow Enter key to trigger search
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('locationInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleSearch();
+                }
+            });
+
+            renderHospitals();
+        });
+
+        // ===== CALL FUNCTIONALITY =====
+        function handleCall(phoneNumber) {
+            // In a real app, this would trigger tel: link
+            // For now, show a simple alert
+            alert(`Calling ${phoneNumber}...`);
+        }
+
+        // ===== SCROLL TO HOSPITALS =====
+        function scrollToHospitals() {
+            document.querySelector('.filters-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function openModal(hospitalId) {
+            selectedHospital = hospitals.find(h => h.id === hospitalId);
+            if (!selectedHospital) return;
+
+            // Set header
+            document.getElementById('modalHospitalName').textContent = selectedHospital.name;
+            
+            // Set availability
+            const availabilityDot = document.querySelector('.modal-availability-dot');
+            availabilityDot.className = `modal-availability-dot ${selectedHospital.availability}`;
+            
+            const statusText = selectedHospital.availability === 'available' 
+                ? 'Available' 
+                : selectedHospital.availability === 'low-stock' 
+                ? 'Low Stock' 
+                : 'Unavailable';
+            
+            const statusDesc = selectedHospital.availability === 'available'
+                ? 'Adequate supply in stock'
+                : selectedHospital.availability === 'low-stock'
+                ? 'Limited units available'
+                : 'Currently out of stock';
+            
+            document.getElementById('modalAvailabilityStatus').textContent = statusText;
+            document.getElementById('modalAvailabilityDesc').textContent = statusDesc;
+
+            // Set location and contact
+            document.getElementById('modalDistance').textContent = `${selectedHospital.distance} km away`;
+            document.getElementById('modalPhone').textContent = selectedHospital.phone;
+            document.getElementById('modalTotalUnits').textContent = selectedHospital.units;
+
+            // Populate blood inventory grid
+            const bloodInventoryHtml = selectedHospital.bloodGroups.map(type => {
+                // Find how many units of this type (for demo, random)
+                const unitsPerType = Math.ceil(selectedHospital.units / selectedHospital.bloodGroups.length);
+                return `
+                    <div class="modal-blood-item">
+                        <div class="modal-blood-type">${type}</div>
+                        <div class="modal-blood-units">${unitsPerType} unit${unitsPerType !== 1 ? 's' : ''}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('modalBloodInventory').innerHTML = bloodInventoryHtml;
+
+            // Show modal
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            selectedHospital = null;
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnOverlayClick(event) {
+            if (event.target.id === 'modalOverlay') {
+                closeModal();
+            }
+        }
+
+        function handleModalCall() {
+            if (selectedHospital) {
+                alert(`Calling ${selectedHospital.name} at ${selectedHospital.phone}...`);
+            }
+        }
+
+        function handleDirections() {
+            if (selectedHospital) {
+                // In a real app, would open Google Maps or Apple Maps
+                alert(`Opening directions to ${selectedHospital.name}...`);
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeRegisterModal();
+            }
+        });
+
+        // ===== REGISTER MODAL FUNCTIONS =====
+        function openRegisterModal() {
+            document.getElementById('registerModalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModalOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Clear form fields
+            document.getElementById('hospitalName').value = '';
+            document.getElementById('hospitalEmail').value = '';
+            document.getElementById('hospitalPhone').value = '';
+            document.getElementById('hospitalCity').value = '';
+            document.querySelectorAll('input[name="bloodGroup"]').forEach(cb => cb.checked = false);
+            
+            // Clear all error messages and styling
+            ['hospitalName', 'hospitalEmail', 'hospitalPhone', 'hospitalCity'].forEach(id => {
+                const input = document.getElementById(id);
+                input.style.borderColor = '';
+                const errorDiv = input.parentElement.querySelector('.form-error');
+                if (errorDiv) {
+                    errorDiv.classList.remove('show');
+                }
+            });
+        }
+
+        function closeRegisterModalOnOverlayClick(event) {
+            if (event.target.id === 'registerModalOverlay') {
+                closeRegisterModal();
+            }
+        }
+
+        function handleRegisterSubmit() {
+            // Validate inputs
+            const name = document.getElementById('hospitalName').value.trim();
+            const email = document.getElementById('hospitalEmail').value.trim();
+            const phone = document.getElementById('hospitalPhone').value.trim();
+            const city = document.getElementById('hospitalCity').value.trim();
+
+            // Clear previous errors
+            ['hospitalName', 'hospitalEmail', 'hospitalPhone', 'hospitalCity'].forEach(id => {
+                clearFormError(id);
+            });
+
+            let hasErrors = false;
+
+            // Validation checks
+            if (!name) {
+                showFormError('hospitalName', 'Hospital name is required');
+                hasErrors = true;
+            }
+
+            if (!email) {
+                showFormError('hospitalEmail', 'Email is required');
+                hasErrors = true;
+            } else if (!validateEmail(email)) {
+                showFormError('hospitalEmail', 'Please enter a valid email address');
+                hasErrors = true;
+            }
+
+            if (!phone) {
+                showFormError('hospitalPhone', 'Phone number is required');
+                hasErrors = true;
+            } else if (!validatePhone(phone)) {
+                showFormError('hospitalPhone', 'Please enter a valid phone number');
+                hasErrors = true;
+            }
+
+            if (!city) {
+                showFormError('hospitalCity', 'City/Location is required');
+                hasErrors = true;
+            }
+
+            const bloodGroups = Array.from(document.querySelectorAll('input[name="bloodGroup"]:checked'))
+                .map(cb => cb.value);
+
+            if (bloodGroups.length === 0) {
+                showToast('Please select at least one blood group', 'error');
+                hasErrors = true;
+            }
+
+            if (hasErrors) return;
+
+            // If Firebase is not initialized, show warning
+            if (!db) {
+                showToast('Database connection is not configured. Please contact support.', 'error');
+                return;
+            }
+
+            // Submit to Firebase
+            submitRegistrationToFirebase(name, email, phone, city, bloodGroups);
+        }
+
+        async function submitRegistrationToFirebase(name, email, phone, city, bloodGroups) {
+            try {
+                // Check for duplicate email
+                const snapshot = await db.collection('registered_hospitals')
+                    .where('email', '==', email)
+                    .limit(1)
+                    .get();
+
+                if (!snapshot.empty) {
+                    showFormError('hospitalEmail', 'This email is already registered');
+                    showToast('Email already registered', 'error');
+                    return;
+                }
+
+                // Add new hospital registration to Firestore
+                const docRef = await db.collection('registered_hospitals').add({
+                    hospital_name: name,
+                    email: email,
+                    phone: phone,
+                    city: city,
+                    blood_groups: bloodGroups.join(','),
+                    created_at: new Date().toISOString(),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // Success
+                showToast(`✓ ${name} has been registered successfully!`, 'success');
+                
+                // Clear form
+                closeRegisterModal();
+
+                // Reload registered hospitals list
+                setTimeout(() => {
+                    loadRegisteredHospitals();
+                }, 500);
+
+            } catch (error) {
+                console.error('Firebase registration error:', error);
+                if (error.code === 'permission-denied') {
+                    showToast('Permission denied. Check Firebase security rules.', 'error');
+                } else {
+                    showToast('Registration failed: ' + error.message, 'error');
+                }
+            }
+        }
+
+        async function loadRegisteredHospitals() {
+            if (!db) {
+                console.warn('Firebase not initialized');
+                return;
+            }
+
+            const loadingContainer = document.getElementById('loadingContainer');
+            const gridContainer = document.getElementById('registeredHospitalsGrid');
+            const emptyState = document.getElementById('registeredEmptyState');
+
+            // Show loading state
+            loadingContainer.style.display = 'flex';
+            gridContainer.innerHTML = '';
+            emptyState.style.display = 'none';
+
+            try {
+                const snapshot = await db.collection('registered_hospitals')
+                    .orderBy('created_at', 'desc')
+                    .get();
+
+                loadingContainer.style.display = 'none';
+
+                if (snapshot.empty) {
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                // Render hospitals
+                const hospitals = [];
+                snapshot.forEach((doc) => {
+                    hospitals.push({ id: doc.id, ...doc.data() });
+                });
+
+                gridContainer.innerHTML = hospitals.map((hospital, index) => `
+                    <div class="registered-card" style="animation-delay: ${index * 0.05}s;">
+                        <div class="registered-card-header">
+                            <h3 class="registered-card-name">${escapeHtml(hospital.hospital_name)}</h3>
+                            <p class="registered-card-city">📍 ${escapeHtml(hospital.city)}</p>
+                        </div>
+
+                        <div class="registered-card-info">
+                            <label class="registered-card-label">Email</label>
+                            <p class="registered-card-value">${escapeHtml(hospital.email)}</p>
+                        </div>
+
+                        <div class="registered-card-info">
+                            <label class="registered-card-label">Phone</label>
+                            <p class="registered-card-value registered-card-phone">${escapeHtml(hospital.phone)}</p>
+                        </div>
+
+                        <div class="registered-card-info">
+                            <label class="registered-card-label">Blood Groups Available</label>
+                            <div class="registered-blood-groups">
+                                ${hospital.blood_groups.split(',').map(group => 
+                                    `<span class="registered-blood-badge">${escapeHtml(group.trim())}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+
+                        <p class="registered-date">
+                            Registered: ${new Date(hospital.created_at).toLocaleDateString()}
+                        </p>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                console.error('Load hospitals error:', error);
+                showToast('An error occurred while loading hospitals', 'error');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
